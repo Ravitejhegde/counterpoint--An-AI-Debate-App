@@ -1,0 +1,13 @@
+# Your keys. Never commit this file.
+keys.txt
+.env
+
+# Written by the app while it runs: usage count, model speed test, and prepared
+# topics, which can hold sentences from your own documents.
+/data/*
+!/data/topics/
+/data/topics/*
+!/data/topics/are-electric-vehicles-better-than-petrol-vehicles-in-india.json
+
+__pycache__/
+*.pyc

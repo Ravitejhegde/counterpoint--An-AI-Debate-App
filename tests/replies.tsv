@@ -1,0 +1,113 @@
+ev	for	EVs catch fire	rebut	25 fires per 100,000 electric vehicles
+ev	for	EVs catch fire // do you have any proof	source	(Of course|Yes, I can|Certainly)?.*It comes from .*\[E19\]
+ev	for	Resale value of EV is very bad	concede	\[E25\].*\[E\d+\]
+ev	for	What if there is a power cut	no_source	does a petrol pump work without power
+ev	for	Petrol car can be filled in two minutes anywhere	no_source	charges at home while you sleep
+ev	for	In Norway everyone has an electric car but we are poor	rebut	save money
+ev	for	mechanics in villages cannot repair electric cars	rebut	Rs 5,000 a year versus roughly Rs 15,000
+ev	for	The battery dies after a few years and costs lakhs to replace	concede	\[E32\].*(Less|less) than 1% of 10-year-old EVs
+ev	for	electric cars have no sound so accidents will happen	no_source	small loudspeaker
+ev	for	I love the sound of a petrol engine	no_source	Fun doesn't pay
+ev	for	EV sales are going down	no_source	How many are sold
+ev	for	Electricity comes from coal so EV is not clean	concede	70% coal
+ev	for	Charging takes too long and there are no stations on the highway	concede/rebut	91% of national highways|home
+ev	against	petrol engines give more pollution	concede	77\.7%|8\.66
+ev	against	petrol engines give more pollution // prove it	source	It comes from
+ev	against	The future is electric	no_source	what holds today
+ev	against	Batteries are improving every year	no_source/rebut	not there yet|\[E32\]
+ev	against	Noise pollution is also less with EV	no_source	quieter car
+ev	against	India imports oil from other countries so petrol is bad for the economy	no_source	where do the batteries come from
+ev	against	are you a human	identity	I am an AI, and I won't pretend otherwise
+ev	against	Electric cars need less maintenance	concede	\[E22\].*\[E\d+\]
+ev	against	Tata sells many electric cars now	rebut/no_source	popular|make it right
+voting	for	I do not like any candidate, why should I vote	no_source	NOTA
+voting	for	my grandfather never voted and he lived a good life	no_source	one experience|One story
+voting	for	How will you punish crores of people who do not vote?	rebut/no_source	problem to solve
+voting	for	Yes turnout goes up but people will press any button	no_source/rebut	reason to inform|what you expect|has it been shown
+voting	for	Voting is a right, not a duty	no_source	freedom|principle
+voting	against	So you accept that turnout goes up?	pinned	never said that|haven't said that|not what you make of it
+voting	against	What is your solution then?	alternative	Make it easy and worth doing
+death	for	What punishment will you give then?	alternative	^Prison for life
+death	for	Then what should we do with murderers?	alternative	^Prison for life
+death	for	A person who rapes and murders a child deserves to die.	no_source	^That's terrible.*which punishment is right
+death	for	What if it was your daughter?	no_source	a judge decides
+death	for	In India it is used only in the rarest of rare cases.	concede/no_source	what do we need it for
+death	against	Innocent people can be hanged by mistake	no_source/concede	no reason to abolish
+death	against	Only poor people are hanged, rich people escape	no_source/concede	no reason to abolish
+death	against	Most countries have abolished it	no_source	make it right|same as being right|popular
+phones	for	Children need the phone in an emergency	no_source	An emergency is an exception
+phones	for	No study has shown that phones harm students	rebut	^There is, and here it is\..*\[E\d+\]
+phones	for	Students cheat without phones too	no_source	what makes it worse
+phones	for	My son was caught cheating with his phone	own_goal	argument for my side|my case|my side|my point
+phones	against	Phones distract students, and banning them improved test scores, especially for weaker students.	rebut/concede	\[E\d+\]
+phones	against	prove that phones help students	show	\[E\d+\].*
+phones	against	My brother got addicted to games and failed his exams	rebut/no_source	^I am sorry to hear that\. But one case
+social	for	My daughter was bullied on Instagram	own_goal	^I am sorry to hear that\. It's just what I am talking about
+social	for	Bullying happens in school also, not only on Instagram	no_source	The phone takes it home
+social	for	Children will use VPN	no_source	\w
+social	against	A 14 year old boy killed himself because of Instagram	no_source/rebut	^That's terrible, and nobody denies it\. But would a ban have prevented it
+online	for	How will you stop cheating in online exams?	no_source	problem to solve
+online	against	My daughter was lonely in the online classes	own_goal	^I am sorry to hear that
+home	for	My boss does not trust people who work from home	no_source	only possible while the boss can see you
+social	for	Teachers and parents also use social media all day	no_source	age limit
+social	for	Children will use VPN	no_source	drive without a licence
+social	for	A 14 year old boy killed himself because of Instagram	own_goal	just what I am talking about.*\[E\d+\]
+social	for	Children need social media to learn new things // show me the data	source	It comes from
+social	for	Children need social media to learn new things // show me a study	source	It comes from
+phones	for	Teachers use phones too	no_source	hold for them too
+phones	against	Teachers waste half the lesson fighting with students about phones	rebut/no_source	no source for that figure
+death	for	Why should the taxpayer feed a terrorist for forty years?	no_source	^Money alone
+death	for	Keeping them in jail is a waste of money	no_source	^Money alone
+ev	for	mechanics in villages cannot repair electric cars	rebut	how often does it need one.*\[E22\]
+ev	for	EVs lose half their price in two years	concede	\[E25\].*(1\.8 lakh less|33 months)
+ev	for	EVs are too expensive to buy // the resale value is bad	concede	1\.8 lakh less
+ev	for	Battery replacement costs 10 lakh	concede	not the figure I have.*₹4–₹8 lakh.*\[E32\]
+ev	for	Battery replacement costs 5 lakh	concede	\[E32\].*[Ll]ess than 1%
+ev	for	EVs cost 5 rupees per km	rebut	not the figure I have\. .*₹2-2\.5/km
+ev	for	charging costs 1 rupee per km	rebut	(my figure too|the same figure).*\[E1\]
+ev	for	A petrol car runs 600 km on one tank	no_source	How many days a year do you drive that far
+ev	for	EVs emit 38 percent less	rebut	That's what I told you
+ev	for	Only 5 percent of highways have chargers	rebut	not the figure I have.*91%
+phones	for	Most people do not want this	rebut	not what was counted.*74%
+death	for	Most Indians want the death penalty	no_source	does ?n[o']t make it right
+phones	against	Even Steve Jobs did not give phones to his children	no_source	one famous family
+phones	for	you can not stop technology	no_source	where it belongs
+phones	for	What will the students do in free time without phone	no_source	Talk, play, and read
+phones	for	We learned a lot from YouTube in class	no_source	^(?!.*Pew)
+phones	against	my son stopped studying after he got a phone	no_source	sorry to hear that
+online	for	Poor children do not have laptops	no_source	need the equipment
+online	for	You can not do science experiments at home	no_source	stays in the classroom
+online	for	In covid time children learned nothing	no_source	That was an emergency
+online	against	I can study at midnight if I want	no_source	when nobody is waiting for you
+home	for	New employees learn nothing at home	no_source/rebut	^(?!Exactly)
+home	for	My boss does not trust us	no_source	^Is trust only possible
+home	for	Electricity goes off often in my village	no_source	go to the office on that day
+home	against	I save two hours of traffic every day	no_source	You save the road
+voting	for	My vote does not change anything	no_source	the others decide for you
+voting	for	One vote makes no difference	no_source	the others decide for you
+voting	for	In America voting is not compulsory	no_source	need not be right in India
+ev	for	Tyres of electric cars wear out faster	no_source	tyres against years of petrol
+ev	for	My apartment has no parking to charge	no_source	charge where you work or shop
+ev	for	EV battery contains lithium which is mined by children	no_source	must be stopped
+ev	for	Government will lose petrol tax	no_source	can tax other things
+ev	for	If everyone charges at night the grid will fail	no_source	on the same evening
+ev	for	There are few models to choose from	no_source	one good car, not fifty
+ev	for	Hybrid cars are better	no_source	Why stop at half
+ev	for	Chinese companies will control our market	no_source	who controls the oil
+ev	against	Delhi air is killing people	no_source	from power stations
+ev	against	Solar power can charge the car for free	no_source	who pays for the panels
+phones	for	Parents want to know where their child is	no_source	the school knows it
+phones	for	Not every student misuses the phone	no_source	holds for everyone
+phones	for	The ban in our school did not work	rebut	Elsewhere it did|not what others found
+phones	against	Students talk to each other more when phones are gone	rebut/no_source	^(?!Exactly|Thank you|Is that not)
+ev	for	My EV broke down on the road twice	rebut	(one experience|One story|One case).*(maintenance|moving parts)
+ev	for	EVs are not reliable	rebut	maintenance|moving parts
+ev	for	EV companies will shut down and nobody will repair my car	rebut	^(?!.*(one experience|One story))
+ev	for	EV is a new technology and new technology always has problems	no_source	new once too
+ev	against	Petrol cars break down more often	concede	^(?!.*from 2000)
+ev	against	There are no charging stations in my village	own_goal	argument for my side|my point|Thank you
+online	against	The internet in villages is not reliable	own_goal	argument for my side|my point|Thank you
+online	for	The internet in villages is not reliable	no_source	need the equipment
+online	against	Students who have no laptop can use a phone	no_source	^(?!.*(my side|my point))
+home	against	There is no internet problem at home	no_source	^(?!.*(my side|my point))
+ev	for	Electricity comes from coal so EV is not clean // who told you that	source	ICCT study, and I have it from

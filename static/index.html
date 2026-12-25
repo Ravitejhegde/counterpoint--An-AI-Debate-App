@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterpoint</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#17202b;--dim:#5b6776;--line:#d5dbe2;--ground:#eef1f4;--sheet:#fff;--you:#1d5fa8;--ai:#b3371f;--good:#1f7a4d;--warn:#8a5a00;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#e8edf2;--dim:#9aa7b5;--line:#33404d;--ground:#12181f;--sheet:#1b232c;--you:#7db4f0;--ai:#f0917c;--good:#74cf9f;--warn:#e3b45c;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--you);outline-offset:2px}
+header{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:var(--sheet);border-bottom:1px solid var(--line)}
+header b{font-size:18px}
+.meters{display:flex;gap:4px 20px;margin-left:auto;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.meters strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.meters .low strong{color:var(--ai)}
+main{flex:1;min-height:0;overflow:auto}
+.setup{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:16px;margin:36px 0 8px}
+p{margin:0 0 12px}.dim{color:var(--dim)}
+.row{display:flex;gap:8px;margin-top:20px}
+input,textarea{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--sheet)}
+.go{padding:11px 18px;border:0;border-radius:6px;background:var(--ink);color:var(--ground);font-weight:600;white-space:nowrap}
+.go:disabled{opacity:.45;cursor:default}
+.topic{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px}
+.topic b{display:block;margin-bottom:10px}
+.sides{display:flex;gap:8px;flex-wrap:wrap}
+.sides button{flex:1 1 220px;text-align:left;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:none}
+.sides button:hover{border-color:var(--you)}
+.sides small{display:block;color:var(--dim)}
+#progress{margin:16px 0 0;padding:0;list-style:none;color:var(--dim)}
+#progress li:last-child{color:var(--ink)}
+.error{color:var(--ai)}
+.debate{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+.floor{display:flex;flex-direction:column;min-height:0}
+.motion{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center}
+.motion div{flex:1;min-width:0}.motion b{display:block}
+.quiet{border:1px solid var(--line);background:none;border-radius:6px;padding:6px 12px;font-size:14px;white-space:nowrap}
+#talk{flex:1;overflow:auto;padding:24px}
+.turn{max-width:640px;margin:0 0 24px}
+.turn.you{margin-left:auto;text-align:right}
+.who{font-size:13px;font-weight:600;margin-bottom:2px}
+.you .who{color:var(--you)}.ai .who{color:var(--ai)}
+.says{font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+.cite{border:0;background:none;color:var(--ai);padding:0 3px;font-size:13px;font-weight:600;vertical-align:2px}
+.cite:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--dim);margin-top:6px}
+#hint{padding:12px 24px 0;border-top:1px solid var(--line);background:var(--sheet)}
+#hint p{margin:0 0 8px}
+#ideas{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#ideas button{max-width:100%;text-align:left;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:none;font-size:14px}
+#ideas button:hover{border-color:var(--you)}
+.close h2{margin:20px 0 4px}.close ul{margin:0;padding-left:20px}.close li{margin-bottom:6px}
+.step{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.step h2{margin:0 0 8px;font-size:20px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.files li{padding:4px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--sheet)}
+.files button{border:0;background:none;color:var(--dim);margin-left:6px}
+label.pick{display:flex;gap:10px;align-items:baseline;padding:7px 0}
+label.pick input{flex:none;width:auto}
+.file{position:relative;display:inline-flex}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file:focus-within{outline:2px solid var(--you);outline-offset:2px;border-radius:6px}
+#localHelp{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);font-size:15px}
+#localHelp p{margin:0 0 10px}
+#voiceBar{display:flex;gap:12px;align-items:center;padding:12px 24px 0;background:var(--sheet)}
+#mic{flex:none;min-width:150px;padding:11px 16px;border-radius:6px;border:1px solid var(--line);background:none;font-weight:600}
+#mic[data-state=listening]{border-color:var(--you);background:var(--you);color:var(--sheet)}
+#mic[data-state=speaking]{border-color:var(--ai);color:var(--ai)}
+#heard{flex:1;min-width:0;max-height:3em;overflow:auto;color:var(--dim)}
+#voiceMore{padding:8px 24px 0;background:var(--sheet);font-size:14px}
+#voiceMore summary{cursor:pointer;color:var(--dim)}
+#voiceMore div{display:flex;flex-wrap:wrap;gap:8px 20px;padding:8px 0;align-items:center}
+select{font:inherit;color:inherit;background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:260px}
+.found{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);font-size:15px}
+form{display:flex;gap:8px;padding:14px 24px 18px;background:var(--sheet)}
+textarea{resize:none;height:48px;background:var(--ground)}
+aside{border-left:1px solid var(--line);background:var(--sheet);overflow:auto;padding:16px 18px}
+aside h2{margin:0 0 4px}
+.card{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.card.lit{background:color-mix(in srgb,var(--ai) 12%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--ai) 12%,transparent)}
+.card a{color:var(--you)}
+.card q{display:block;margin:2px 0 4px}
+.tag{font-weight:600}
+@media(max-width:860px){.debate{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 30%}aside{border-left:0;border-top:1px solid var(--line)}#talk,form,.motion,#hint,#voiceBar,#voiceMore{padding-left:16px;padding-right:16px}#ideas button:nth-child(n+2){display:none}.setup{padding-top:28px}h1{font-size:26px}}
+q.bare::before, q.bare::after { content: none; }
+</style>
+</head>
+<body>
+<header><b>Counterpoint</b><div class="meters" id="meters" aria-live="off"></div></header>
+<main>
+  <section class="setup" id="setup">
+    <h1>Debate any topic, out loud</h1>
+    <p class="dim">Give a topic, your own documents, or both. The AI reads first, agrees the exact question with you, then argues the other side with a source for every fact.</p>
+    <form id="newTopic" style="display:block;padding:0;background:none">
+      <div class="row"><input id="topic" maxlength="200" aria-label="Debate topic" placeholder="Topic, such as: tea vs coffee"><button class="go">Read and continue</button></div>
+      <p style="margin:14px 0 0"><span class="file"><span class="quiet">Add documents</span><input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.html,.htm" aria-label="Add documents"></span> <span class="note">PDF, Word, text, CSV or HTML, up to 20 MB each</span></p>
+      <ul class="files" id="files"></ul>
+      <label class="pick" id="privateRow" hidden><input type="checkbox" id="private"><span>Keep my documents on this computer<br><span class="note">Otherwise short passages go to a free online AI, whose provider may keep them. Do not send private papers that way. The web search never sees your documents.</span></span></label>
+    </form>
+    <div class="step" id="confirm" hidden>
+      <h2>Is this the exact question?</h2>
+      <p class="dim" id="gist"></p>
+      <div id="choices"></div>
+      <form id="prepare" class="row" style="padding:0;background:none"><input id="exact" minlength="8" maxlength="160" required aria-label="Exact question"><button class="go">Prepare debate</button></form>
+      <p class="note">Preparing uses up to 10 web searches and 3 online AI requests. It takes about 30 seconds, or a few minutes when this computer's own AI does the sorting.</p>
+    </div>
+    <ul id="progress" aria-live="polite"></ul>
+    <div class="step" id="sideStep" hidden><h2>Which side do you take?</h2><div class="topic"><b id="readyTopic"></b><div class="sides" id="readySides"></div></div></div>
+    <label class="pick" id="voiceRow"><input type="checkbox" id="byVoice" checked><span>Debate by voice<br><span class="note">You speak, it answers aloud. Best in Chrome or Edge.</span></span></label>
+    <h2 id="savedTitle" hidden>Ready to debate</h2>
+    <div id="topics"></div>
+    <div id="localHelp" hidden><p id="localText"></p><button class="quiet" id="localGo"></button> <a id="localGet" href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Get Ollama</a></div>
+  </section>
+  <section class="debate" id="debate" hidden>
+    <div class="floor">
+      <div class="motion"><div><b id="motion"></b><span class="dim" id="yourSide"></span><div class="note" id="notes"></div></div><button class="quiet" id="copy">Copy debate</button><button class="quiet" id="end">End debate</button><button class="quiet" id="leave">Change topic</button></div>
+      <div id="talk" aria-live="polite"></div>
+      <div id="hint"><p id="yourTurn"></p><div id="ideas"></div></div>
+      <div id="voiceBar"><button id="mic" type="button" data-state="off">Voice is off</button><div id="heard" aria-live="off"></div></div>
+      <details id="voiceMore"><summary>Voice settings</summary><div>
+        <label>Voice <select id="voices"></select></label>
+        <label>Speed <select id="rate"><option value="0.95">Slower</option><option value="1.08" selected>Normal</option><option value="1.25">Faster</option></select></label>
+        <label><input type="checkbox" id="phones"> I use headphones, so I can cut in by speaking</label>
+        <button class="quiet" id="onDevice" type="button" hidden>Keep my speech on this computer</button>
+      </div><p class="note" id="voiceNote"></p></details>
+      <form id="say"><textarea id="text" maxlength="600" required aria-label="Your argument" placeholder="Or type your argument"></textarea><button class="go">Reply</button></form>
+    </div>
+    <aside><h2>Evidence used</h2><p class="note" id="noCards">Sources appear here as the AI cites them.</p><div id="cards"></div></aside>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+let session = null, turnNo = 0, stream = null;  // the newest turn, and its connection to the app
+
+function meters(u) {
+  const local = make("span", ""); local.append("AI on this computer ", make("strong", "", u.local.model || "off")); local.title = u.local.state + (u.local.speed ? " Writes about " + u.local.speed + " words a second." : "");
+  localHelp(u.local);
+  if (!u.local.model && (u.local.busy || u.local.state.startsWith("Testing"))) setTimeout(() => fetch("/api/state").then(r => r.json()).then(s => meters(s.usage)).catch(() => {}), 4000);
+  $("meters").replaceChildren(local, ...[["Online AI", u.ai], ["Searches", u.search]].map(([name, m]) => {
+    const n = make("span", m.stop_at - m.used < m.limit * 0.1 ? "low" : "");
+    if (m.problem) { n.className = "low"; n.append(make("strong", "", m.problem)); return n; }
+    n.append(name + " " + m.period + " ", make("strong", "", m.used + " of " + m.limit));
+    n.title = "The app stops at " + m.stop_at + " to stay inside the free limit.";
+    return n;
+  }));
+}
+function localHelp(l) {
+  $("localHelp").hidden = !!l.model;
+  $("localText").textContent = "AI on this computer: " + l.state + (l.need ? " It prepares topics when the online AI's daily limit is used up." : "");
+  $("localGo").hidden = !l.need && !/did not work/.test(l.state); $("localGet").hidden = l.need !== "install";
+  $("localGo").textContent = {install: "I have installed it, check again", start: "Start it", model: "Download the model (4.6 GB)"}[l.need] || "Try again";
+}
+$("localGo").onclick = async () => { $("localGo").hidden = true; await post("/api/local", {}); setTimeout(async () => meters((await (await fetch("/api/state")).json()).usage), 1500); };
+async function post(url, body, signal) {
+  const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body), signal});
+  if (!r.ok) throw new Error((await r.json()).error);
+  return r;
+}
+async function events(response, handle) {
+  const reader = response.body.getReader(), decoder = new TextDecoder();
+  let rest = "";
+  for (;;) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    rest += decoder.decode(value, {stream: true});
+    const lines = rest.split("\n");
+    rest = lines.pop();
+    for (const line of lines) { const e = JSON.parse(line); e.type === "usage" ? meters(e.usage) : handle(e); }
+  }
+}
+const problem = e => e instanceof TypeError ? "The app stopped responding. Check that server.py is still running." : e.message;
+
+const failed = (e, where = $("progress")) => where.replaceChildren(make("li", "error", problem(e)));
+function sideButtons(box, t) {
+  box.replaceChildren(...["for", "against"].map(side => {
+    const b = make("button"); b.type = "button"; b.append(make("small", "", "I argue"), t[side]);
+    b.onclick = () => start(t.id, side).catch(failed);
+    return b;
+  }));
+}
+async function refresh() {
+  const state = await (await fetch("/api/state")).json();
+  meters(state.usage);
+  $("savedTitle").hidden = !state.topics.length;
+  $("topics").replaceChildren(...state.topics.map(t => {
+    const box = make("div", "topic"), sides = make("div", "sides");
+    box.append(make("b", "", t.topic), sides); sideButtons(sides, t);
+    if (t.old) {
+      const note = make("p", "note", "Prepared by an older version. For stronger evidence, "), again = make("button", "quiet", "prepare it again"); again.type = "button";
+      again.onclick = () => { $("exact").value = t.topic; $("choices").replaceChildren(); $("gist").textContent = "Add the documents for this topic above first, if you used any."; $("confirm").hidden = false; $("confirm").scrollIntoView({block: "center"}); };
+      note.append(again); box.append(note);
+    }
+    return box;
+  }));
+}
+const files = new Map();
+function showFiles() {
+  $("files").replaceChildren(...[...files].map(([id, f]) => {
+    const li = make("li", "", f.name + ", " + f.words.toLocaleString() + " words"), x = make("button", "", "Remove");
+    x.type = "button"; x.onclick = () => { files.delete(id); showFiles(); }; li.append(x); return li;
+  }));
+  $("privateRow").hidden = !files.size;
+}
+$("file").onchange = async e => {
+  const chosen = [...e.target.files]; e.target.value = ""; $("progress").replaceChildren();
+  for (const f of chosen) {
+    try {
+      if (f.size > 20e6) throw new Error(f.name + " is larger than 20 MB.");
+      const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1] || ""); r.onerror = no; r.readAsDataURL(f); });
+      const d = await (await post("/api/document", {name: f.name, data})).json();
+      files.set(d.id, d); showFiles();
+    } catch (err) { $("progress").append(make("li", "error", problem(err))); }
+  }
+};
+const material = () => ({docs: [...files.keys()], private: $("private").checked});
+$("newTopic").onsubmit = async e => {
+  e.preventDefault();
+  const button = e.target.querySelector(".go"); button.disabled = true;
+  $("confirm").hidden = $("sideStep").hidden = true; $("progress").replaceChildren(make("li", "", files.size ? "Reading your documents" : "Working out the exact question"));
+  try {
+    const d = await (await post("/api/understand", {topic: $("topic").value, ...material()})).json();
+    $("progress").replaceChildren();
+    $("gist").textContent = d.gist ? "What I understood: " + d.gist : d.topics.length ? "Pick one, or change the wording below." : "I could not work out the question. Please write it below.";
+    $("choices").replaceChildren(...d.topics.map((t, i) => {
+      const l = make("label", "pick"), r = make("input"); r.type = "radio"; r.name = "choice"; r.checked = !i;
+      r.onchange = () => { $("exact").value = t; }; l.append(r, make("span", "", t)); return l;
+    }));
+    $("exact").value = d.topics[0] || ""; $("confirm").hidden = false; $("exact").focus();
+  } catch (err) { failed(err); }
+  button.disabled = false;
+};
+$("prepare").onsubmit = async e => {
+  e.preventDefault();
+  const button = e.target.querySelector("button"); button.disabled = true; $("progress").replaceChildren(); $("sideStep").hidden = true;
+  const line = (text, cls) => $("progress").append(make("li", cls, text));
+  try {
+    await events(await post("/api/prepare", {topic: $("exact").value, ...material()}), m => {
+      if (m.type === "progress") line(m.text);
+      if (m.type === "error") line(m.text, "error");
+      if (m.type === "ready") {
+        $("readyTopic").textContent = m.topic; sideButtons($("readySides"), m);
+        $("confirm").hidden = true; $("sideStep").hidden = false; $("sideStep").scrollIntoView({block: "nearest"});
+      }
+    });
+    await refresh();
+  } catch (err) { line(problem(err), "error"); }
+  button.disabled = false;
+};
+
+/* Voice. The browser turns speech into text and text into speech, so nothing has to be installed. */
+const Hearing = window.SpeechRecognition || window.webkitSpeechRecognition, synth = window.speechSynthesis;
+const voice = {on: false, state: "off", rec: null, kept: "", text: "", timer: 0, queue: [], saying: null, soon: 0, talkId: 0, turnDone: true, heardAt: 0, waiting: null, local: false, topic: ""};
+const states = {off: "Voice is off", listening: "Listening", thinking: "Thinking", speaking: "Interrupt"};
+function setVoice(state) { voice.state = state; $("mic").dataset.state = state; $("mic").textContent = states[state]; $("mic").title = {off: "Turn voice on", listening: "Press to answer now instead of waiting for a pause", speaking: "Press, or use the space bar, to cut in"}[state] || ""; }
+function heard(text) { $("heard").textContent = text; $("heard").scrollTop = 1e6; }
+/* A pause ends the turn. After "and" or "because" the speaker is clearly not finished, so wait longer. "Prove that" is complete, so answer at once. */
+const complete = /\b(prove|proves|about|say|said|told you|of|with|like|believe|know|do|did|than|after|accept|answer|explain|mean) that$|^(\W*(ok|okay|well|but|and|no|yes|so)\b)*\W*(prove it|so what|why( not)?|how( so)?|who says so|thank you|thanks|((that|it) is|(that|it)'s) (nonsense|wrong|false|not true|a lie|rubbish)|nonsense|i (don't|do not) (agree|believe (it|you))|i disagree|(give me|where is|where's|any|show me) (the |your |some )?(proof|source|evidence)|say it again)$/i;
+const pause = text => complete.test(text.trim()) ? 850 : /\b(and|but|or|because|so|if|that|the|a|an|to|of|in|is|are|with|for|when|then|um|uh)$/i.test(text.trim()) ? 2000 : text.trim().split(/\s+/).length < 4 ? 1300 : 850;
+function hear() {
+  if (!voice.on || voice.rec || !session) return;
+  const rec = voice.rec = new Hearing();
+  rec.lang = voice.lang || "en-IN"; rec.continuous = true; rec.interimResults = true;
+  if (voice.local) {
+    rec.processLocally = true;
+    try { rec.phrases = [...new Set(voice.topic.match(/[A-Za-z]{5,}/g) || [])].map(w => new SpeechRecognitionPhrase(w, 3)); } catch { /* not supported here */ }
+  }
+  rec.onresult = e => {
+    if (voice.rec !== rec) return;
+    const now = [...e.results].map(r => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
+    if (!now) return;
+    if (voice.state === "speaking") {
+      if (now.split(" ").length < 2) return;
+      cutIn(false);
+    }
+    if (voice.state !== "listening") return;
+    voice.text = (voice.kept + " " + now).trim(); voice.heardAt = performance.now();
+    heard(voice.text); clearTimeout(voice.timer); voice.timer = setTimeout(finish, pause(voice.text));
+  };
+  rec.onerror = e => {
+    const why = {"not-allowed": "The browser may not use the microphone. Allow it with the icon beside the address, then turn voice on again.", "audio-capture": "No microphone was found.",
+      "network": "Speech recognition needs the internet in this browser, or it is blocked. Use Chrome or Edge.", "service-not-allowed": "This browser does not allow speech recognition. Use Chrome or Edge.",
+      "language-not-supported": "This browser cannot recognise Indian English."}[e.error];
+    if (e.error === "service-not-allowed" && voice.local) { voice.local = false; return; }
+    if (e.error === "language-not-supported" && voice.lang !== "en-US") { voice.lang = "en-US"; return; }
+    if (why) { voiceOff(); heard(why); }
+  };
+  rec.onend = () => {  // browsers stop listening by themselves now and then
+    if (voice.rec !== rec) return;
+    voice.rec = null; voice.kept = voice.text;
+    if (voice.on && (voice.state === "listening" || voice.state === "speaking" && $("phones").checked)) setTimeout(hear, 150);
+  };
+  try { rec.start(); } catch { voice.rec = null; setTimeout(hear, 400); }
+}
+function deaf() { clearTimeout(voice.timer); const rec = voice.rec; voice.rec = null; try { rec?.abort(); } catch { /* already stopped */ } }
+function listen() { if (!voice.on || !session) return; voice.kept = voice.text = ""; heard(""); setVoice("listening"); hear(); }
+function finish() {
+  const text = voice.text.trim(); clearTimeout(voice.timer);
+  if (!text || voice.state !== "listening") return;
+  deaf(); voice.kept = voice.text = ""; heard("");
+  if (/^(please )?(end|stop|finish) (the |this )?debate\W*$/i.test(text)) return $("end").click();
+  send(text, true);
+}
+/* Sentences that arrive together are said in one breath. Only one piece is given to the browser at a time, so that stopping is instant. */
+function speak(text, talkId) {
+  if (!voice.on || !synth || talkId !== voice.talkId) return;
+  voice.queue.push(text);
+  if (!voice.saying && !voice.soon) voice.soon = setTimeout(sayNext, 40);
+}
+function sayNext(retry) {
+  voice.soon = 0;
+  if (!voice.on || voice.saying || !(retry || voice.queue.length)) return quiet();
+  let text = retry || voice.queue.shift();
+  while (!retry && voice.queue.length && text.length + voice.queue[0].length < 230) text += " " + voice.queue.shift();
+  const talkId = voice.talkId, u = voice.saying = new SpeechSynthesisUtterance(text);
+  const all = synth.getVoices(), chosen = all.find(v => v.voiceURI === $("voices").value);
+  if (chosen) { u.voice = chosen; u.lang = chosen.lang; } else u.lang = "en-IN";
+  u.rate = +$("rate").value;
+  let guard = 0, started = false;
+  const done = () => { clearTimeout(guard); if (voice.saying !== u) return; voice.saying = null; voice.queue.length ? sayNext() : quiet(); };
+  u.onstart = () => {
+    if (talkId !== voice.talkId || started) return;
+    started = true; clearTimeout(guard); guard = setTimeout(done, 5000 + text.length * 110 / u.rate);  // some voices never report that they ended
+    if (voice.state !== "speaking") { setVoice("speaking"); if ($("phones").checked) { voice.kept = voice.text = ""; hear(); } }
+    if (voice.waiting) { voice.waiting.textContent = "Spoke " + ((performance.now() - voice.heardAt) / 1000).toFixed(1) + " s after " + (voice.typed ? "you sent it" : "your last word"); voice.waiting = null; }
+  };
+  u.onend = done; u.onerror = () => { if (voice.saying === u && !started && !retry) again(); else done(); };
+  /* A voice from the internet can hang. After 2.5 seconds of silence, say it with a voice stored on this computer. */
+  const again = () => {
+    clearTimeout(guard); if (voice.saying !== u) return;
+    const own = all.find(v => v.localService && /^en/i.test(v.lang) && v !== chosen);
+    voice.saying = null; synth.cancel(); if (own) $("voices").value = own.voiceURI;
+    setTimeout(() => talkId === voice.talkId && sayNext(text), 60);
+  };
+  guard = setTimeout(retry ? done : again, 2500);
+  synth.speak(u);
+}
+function quiet() { if (voice.on && !voice.saying && !voice.queue.length && voice.turnDone && voice.state !== "listening") { deaf(); listen(); } }
+/* Stops everything the last turn is still doing: speech, waiting and the connection. */
+function hush() { voice.talkId++; voice.queue.length = 0; voice.saying = null; voice.waiting = null; clearTimeout(voice.soon); voice.soon = 0; synth?.cancel(); turnNo++; stream?.abort(); stream = null; voice.turnDone = true; }
+function cutIn(restart = true) {
+  hush();
+  if (session) post("/api/stop", {session}).catch(() => {});
+  if (restart) { deaf(); listen(); } else { voice.kept = ""; setVoice("listening"); }
+}
+function voiceOff() { voice.on = false; hush(); deaf(); setVoice("off"); heard(""); }
+async function voiceOn() {
+  if (!Hearing || !synth) { heard("This browser has no speech recognition. Use Chrome or Edge, or type below."); return; }
+  voice.on = true; $("voiceNote").textContent = "The voice you hear is made by a computer. Your browser may send what you say to its maker (Google or Microsoft) to turn it into text.";
+  try {
+    for (const lang of ["en-IN", "en-US"]) {
+      const state = await Hearing.available?.({langs: [lang], processLocally: true});
+      if (state === "available") { voice.local = true; voice.lang = lang; $("onDevice").hidden = true; $("voiceNote").textContent = "Your speech is turned into text on this computer. The voice you hear is made by a computer."; break; }
+      if (state === "downloadable" || state === "downloading") { $("onDevice").hidden = false; $("onDevice").dataset.lang = lang; break; }
+    }
+  } catch { /* older browsers cannot do this */ }
+}
+$("onDevice").onclick = async () => {
+  const lang = $("onDevice").dataset.lang; $("onDevice").disabled = true; $("onDevice").textContent = "Downloading the speech pack";
+  const ok = await Hearing.install({langs: [lang], processLocally: true}).catch(() => false);
+  $("onDevice").disabled = false; $("onDevice").textContent = ok ? "" : "The download failed. Try again"; if (ok) voiceOn();
+};
+function fillVoices() {
+  const english = (synth?.getVoices() || []).filter(v => /^en/i.test(v.lang));
+  const score = v => (/IN$/i.test(v.lang) ? 4 : /GB$/i.test(v.lang) ? 1 : 0) + (/natural/i.test(v.name) ? 6 : /google|online/i.test(v.name) ? 3 : 0);
+  english.sort((a, b) => score(b) - score(a));
+  const old = $("voices").value;
+  $("voices").replaceChildren(...english.map(v => { const o = make("option", "", v.name); o.value = v.voiceURI; return o; }));
+  if (english.some(v => v.voiceURI === old)) $("voices").value = old;
+}
+if (synth) { fillVoices(); synth.onvoiceschanged = fillVoices; }
+$("mic").onclick = async () => {
+  if (voice.state === "off") { await voiceOn(); quiet(); }
+  else if (voice.state === "speaking") cutIn();
+  else if (voice.state === "listening") voice.text.trim() ? finish() : voiceOff();
+};
+document.addEventListener("keydown", e => { if (e.code === "Space" && voice.state === "speaking" && !/^(TEXTAREA|INPUT|SELECT|BUTTON)$/.test(document.activeElement.tagName)) { e.preventDefault(); cutIn(); } });
+
+function addCard(c) {
+  const id = "card-" + c.id;
+  if (!$(id)) {
+    const n = make("div", "card"); n.id = id;
+    const a = make("a", "", c.title);
+    if (/^https?:\/\//.test(c.url)) { a.href = c.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    n.append(make("span", "tag", c.id), make("q", /^[“"]/.test(c.quote) ? "bare" : "", c.quote), a, make("div", "note", c.domain + (c.strong ? ", official or research source" : "")));
+    $("cards").prepend(n);
+  }
+  $("noCards").hidden = true;
+}
+function showCard(id) {
+  document.querySelectorAll(".card.lit").forEach(n => n.classList.remove("lit"));
+  const n = $("card-" + id);
+  if (n) { n.classList.add("lit"); n.scrollIntoView({block: "nearest"}); }
+}
+function sentence(target, text) {
+  for (const part of text.split(/(\[E\d+\])/)) {
+    const m = part.match(/^\[(E\d+)\]$/);
+    if (m) { const b = make("button", "cite", m[1]); b.type = "button"; b.setAttribute("aria-label", "Show source " + m[1]); b.onclick = () => showCard(m[1]); target.append(b); }
+    else target.append(part);
+  }
+  target.append(" ");
+}
+function turn(who, label) {
+  const n = make("div", "turn " + who), says = make("div", "says");
+  n.append(make("div", "who", label), says); $("talk").append(n);
+  return {n, says};
+}
+const down = () => { $("talk").scrollTop = $("talk").scrollHeight; };
+
+function ideas(list, text) {
+  $("yourTurn").textContent = text;
+  $("ideas").replaceChildren(...list.map(i => {
+    const b = make("button", "", i); b.type = "button"; b.title = "Click to say this";
+    b.onclick = () => { deaf(); voice.heardAt = 0; send(i, voice.on); };
+    return b;
+  }));
+  $("hint").hidden = false;
+}
+async function start(id, side) {
+  const d = await (await post("/api/start", {id, side})).json();
+  hush(); session = d.session; voice.topic = d.topic + " " + d.your_position;
+  $("motion").textContent = d.topic; $("yourSide").textContent = "You argue: " + d.your_position;
+  $("notes").replaceChildren(...["You are debating an AI. It argues the side it was given, which is not its opinion, and it can be wrong.", ...d.notes].map(t => make("div", "", t)));
+  for (const id of ["say", "end", "voiceBar", "voiceMore"]) $(id).hidden = false;
+  $("talk").replaceChildren(); $("cards").replaceChildren(); $("noCards").hidden = false;
+  $("setup").hidden = true; $("debate").hidden = false;
+  d.cards.forEach(addCard);
+  const t = turn("ai", "AI"); d.lines.forEach(l => sentence(t.says, l));
+  ideas(d.ideas, "Your turn. Give a reason why you think: " + d.your_position.replace(/\.$/, "") + ". Or click one of these to say it.");
+  if ($("byVoice").checked) {
+    document.activeElement?.blur(); await voiceOn();
+    if (voice.on) d.say.forEach(l => speak(l, voice.talkId));
+  } else $("text").focus();
+}
+$("end").onclick = async () => {
+  if (!session) return;
+  const aloud = voice.on;
+  voiceOff();
+  const box = make("div", "turn close");
+  try {
+    const d = await (await post("/api/close", {session})).json();
+    session = null; $("say").hidden = $("hint").hidden = $("end").hidden = $("voiceBar").hidden = $("voiceMore").hidden = true;
+    const part = (title, items, empty) => {
+      box.append(make("h2", "", title));
+      if (!items.length) return box.append(make("p", "dim", empty));
+      const list = make("ul"); box.append(list);
+      for (const c of items) {
+        const li = make("li"); list.append(li);
+        if (typeof c === "string") li.textContent = c; else { addCard(c); sentence(li, c.point.replace(/\.$/, "") + " [" + c.id + "]."); }
+      }
+    };
+    if (d.lines.length) {
+      const t = turn("ai", "AI, closing words"); d.lines.forEach(l => sentence(t.says, l));
+      if (aloud) { voice.on = true; d.say.forEach(l => speak(l, voice.talkId)); t.says.append(make("div", "dim", "Press the space bar to stop the voice.")); }
+    }
+    box.append(make("div", "who", "End of the debate"));
+    part("The AI's evidence", d.ai, "None used.");
+    part("Evidence it accepted for your side", d.you, "None used.");
+    if (d.missed.length) part("Evidence you could have used", d.missed);
+    if (d.unsourced.length) part("Figures of yours without a source", d.unsourced);
+    box.append(make("h2", "", "Who won?"), make("p", "", "The AI took part, so it does not judge. Ask yourself: which side gave better proof, answered the other's strongest point, and stayed consistent?"));
+  } catch (err) { box.append(make("div", "error", problem(err))); }
+  $("talk").append(box); box.scrollIntoView({block: "start"});
+};
+$("leave").onclick = () => { voiceOff(); session = null; $("debate").hidden = true; $("setup").hidden = false; refresh(); };
+$("text").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("say").requestSubmit(); } };
+const verdicts = {match: "Your figure matches a source", differs: "A source gives a different figure", unknown: "No source yet for your figure"};
+$("say").onsubmit = e => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (!text) return;
+  $("text").value = ""; deaf(); voice.heardAt = 0; send(text, voice.on);
+};
+$("copy").onclick = async () => {
+  const text = $("motion").textContent + "\n" + $("yourSide").textContent + "\n\n" + [...document.querySelectorAll("#talk .turn")].map(t => t.innerText.trim()).join("\n\n");
+  try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Could not copy"; }
+  setTimeout(() => { $("copy").textContent = "Copy debate"; }, 1800);
+};
+/* A new turn never waits for the last one. */
+async function send(text, aloud) {
+  if (!session) return;
+  hush();
+  const no = turnNo, talkId = voice.talkId, line = stream = new AbortController();
+  $("hint").hidden = true; voice.turnDone = false;
+  voice.typed = !voice.heardAt || !aloud;
+  if (voice.typed) voice.heardAt = performance.now();
+  if (voice.on) setVoice("thinking");
+  const mine = turn("you", "You"); mine.says.textContent = text;
+  const t = turn("ai", "AI"); let first = null, check = null;
+  const spokenNote = voice.waiting = voice.on ? make("div", "note") : null;
+  down();
+  try {
+    await events(await post("/api/say", {session, text}, line.signal), m => {
+      if (no !== turnNo) return;
+      if (m.type === "plan" && m.claim) mine.n.append(make("div", "note", verdicts[m.claim.verdict] + (m.claim.card ? " (" + m.claim.card + ")" : "")));
+      if (m.type === "sentence") { first ??= m.at; m.cards.forEach(addCard); sentence(t.says, m.text); speak(m.say, talkId); }
+      if (m.type === "done") {
+        t.n.append(make("div", "note", m.paused ? "Not debated. Nothing was sent to an AI or a search engine." : "Answer ready in " + Math.max(first ?? 0, 0.1).toFixed(1) + " s" + {engine: ", by our own code", prepared: ", prepared before the debate"}[m.author]));
+        if (spokenNote) t.n.append(spokenNote);
+        voice.turnDone = true; check = m.check; if (m.show) showCard(m.show); setTimeout(quiet, 60);
+      }
+      if (m.type === "ideas") ideas(m.ideas, "Your turn. Answer in your own words, or click one of these to say it.");
+      down();
+    });
+  } catch (err) { if (err.name !== "AbortError" && no === turnNo) t.n.append(make("div", "error", problem(err))); }
+  if (no !== turnNo) { if (!t.says.textContent) t.n.append(make("div", "note", "Interrupted")); return; }
+  stream = null; voice.turnDone = true; quiet(); if (!voice.on) $("text").focus();
+  if (check) lookUp(check, t.n);
+}
+/* Checks a claim on the web beside the debate. The result is shown, not spoken, so it never holds anyone up. */
+async function lookUp(no, box) {
+  const note = make("div", "note", "Checking the web for your claim"); box.append(note);
+  const m = await post("/api/check", {session, turn: no}).then(r => r.json()).catch(() => ({}));
+  note.remove(); if (!m.note) return;
+  const found = make("div", "found"); found.append(make("div", "", m.note));
+  if (m.card) { addCard(m.card); const q = make("div"); sentence(q, "“" + m.text + "” [" + m.card.id + "]"); found.append(q); }
+  box.append(found); down();
+}
+refresh().catch(() => $("progress").replaceChildren(make("li", "error", "Could not load saved topics. Restart the app.")));
+</script>
+</body>
+</html>
